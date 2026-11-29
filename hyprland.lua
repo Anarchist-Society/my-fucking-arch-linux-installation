@@ -27,12 +27,13 @@
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 -- hl.monitor({
---     output   = "",
---     mode     = "preferred",
---     position = "auto",
---     scale    = "auto",
+--    output   = "",
+--    mode     = "preferred",
+--    position = "auto",
+--    scale    = "auto",
 -- })
 
+-- Portátil
 hl.monitor({
     output   = "eDP-1",
     mode     = "preferred",
@@ -40,6 +41,7 @@ hl.monitor({
     scale    = "auto",
 })
 
+-- Monitor
 hl.monitor({
     output   = "HDMI-A-1",
     mode     = "1920x1080@165",
@@ -47,6 +49,19 @@ hl.monitor({
     scale    = "auto",
     vrr      = 1
 })
+
+-- -- TV
+-- hl.monitor({
+--     output   = "HDMI-A-1",
+-- --     -- mode = "preferred", -- 3840x2160@30
+-- --     -- mode = "3840x2160@60", -- 4K 60 Hz
+-- --     -- mode = "3840x2160@30", -- 4K 30 Hz
+-- --     -- mode = "1920x1080@120", -- 1080p 120 Hz (más fluido)
+--     mode = "1920x1080@60", -- 1080p 60 Hz
+-- --     -- mode = "1280x720@60", -- 720p 60 Hz (fallback muy compatible)
+--     position = "auto",
+--     scale    = "auto",
+-- })
 
 
 ---------------------
