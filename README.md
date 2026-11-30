@@ -27,6 +27,7 @@ Este repositorio documenta la instalación de Arch Linux en mi **Slimbook EVO (E
 | Filesystem | btrfs (subvolúmenes planos) |
 | Bootloader | Limine (UEFI, sin NVRAM) |
 | Initramfs | mkinitcpio |
+| Login | TTY (getty) + Hyprland manual (`start-hyprland`) |
 | Display | Hyprland (Wayland) |
 | Audio | PipeWire + WirePlumber |
 | Red | iwd + systemd-networkd |
@@ -38,6 +39,7 @@ Las configuraciones viven en este repositorio y se enlazan simbólicamente en el
 
 | Configuración | Enlace en el sistema | Archivo en el repo |
 |---|---|---|
+| Bash (login) | `~/.bash_profile` | [`bash-profile.sh`](bash-profile.sh) |
 | Bash | `~/.bashrc` | [`bashrc.sh`](bashrc.sh) |
 | Hyprland | `~/.config/hypr/hyprland.lua` | [`hyprland.lua`](hyprland.lua) |
 | kitty | `~/.config/kitty/kitty.conf` | [`kitty.conf`](kitty.conf) |
@@ -45,6 +47,11 @@ Las configuraciones viven en este repositorio y se enlazan simbólicamente en el
 | Yazi (iconos) | `~/.config/yazi/theme.toml` | [`theme.toml`](theme.toml) |
 
 Ejecuta los comandos desde la raíz de este repositorio.
+
+```bash
+# Bash (login)
+ln --symbolic --force "$(pwd)/bash-profile.sh" ~/.bash_profile
+```
 
 ```bash
 # Bash
