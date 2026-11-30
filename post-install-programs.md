@@ -137,10 +137,10 @@ Yo lo tengo así:
 ```text
 #%PAM-1.0
 
-auth		include		system-auth
-account		include		system-auth
-password	include		system-auth
-password    optional    pam_gnome_keyring.so
+auth       include     system-auth
+account    include     system-auth
+password   include     system-auth
+password   optional    pam_gnome_keyring.so
 ```
 
 ## Terminal
