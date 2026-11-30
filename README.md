@@ -39,7 +39,7 @@ Las configuraciones viven en este repositorio y se enlazan simbólicamente en el
 
 | Configuración | Enlace en el sistema | Archivo en el repo |
 |---|---|---|
-| Bash (login) | `~/.bash_profile` | [`bash-profile.sh`](bash-profile.sh) |
+| Bash (login) | `~/.bash_profile` | [`bash_profile.sh`](bash_profile.sh) |
 | Bash | `~/.bashrc` | [`bashrc.sh`](bashrc.sh) |
 | Hyprland | `~/.config/hypr/hyprland.lua` | [`hyprland.lua`](hyprland.lua) |
 | kitty | `~/.config/kitty/kitty.conf` | [`kitty.conf`](kitty.conf) |
