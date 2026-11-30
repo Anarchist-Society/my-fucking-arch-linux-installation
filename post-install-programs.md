@@ -711,7 +711,7 @@ sudo usermod --append --groups vboxusers $USER
 
 ### steam
 
-[Steam](https://store.steampowered.com/) es la plataforma de distribución de videojuegos de Valve. El cliente y buena parte del catálogo usan bibliotecas de 32 bits, así que la instalación necesita el repositorio `multilib`, el locale `en_US.UTF-8` y los drivers gráficos de 32 bits de la GPU.
+[Steam](https://wiki.archlinux.org/title/Steam) es la plataforma de distribución de videojuegos de Valve. El cliente y buena parte del catálogo usan bibliotecas de 32 bits, así que la instalación necesita el repositorio `multilib`, el locale `en_US.UTF-8` y los drivers gráficos de 32 bits de la GPU.
 
 #### Habilitar multilib
 
