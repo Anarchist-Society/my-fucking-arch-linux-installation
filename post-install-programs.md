@@ -93,7 +93,7 @@ fi
 
 ### gnome-keyring
 
-[GNOME Keyring](https://wiki.archlinux.org/title/GNOME/Keyring) provee `org.freedesktop.secrets`, el API de freedesktop que permite a las aplicaciones guardar secretos (tokens, contraseñas) de forma segura. Sin un proveedor de este servicio, aplicaciones como el launcher de Minecraft no recuerdan la sesión y vuelven a pedir las credenciales en cada arranque.
+[GNOME Keyring](https://wiki.archlinux.org/title/GNOME/Keyring) provee `org.freedesktop.secrets`, el API de freedesktop que permite a las aplicaciones guardar secretos (tokens, contraseñas) de forma segura.
 
 ```bash
 # Instalar gnome-keyring
