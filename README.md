@@ -50,7 +50,7 @@ Ejecuta los comandos desde la raíz de este repositorio.
 
 ```bash
 # Bash (login)
-ln --symbolic --force "$(pwd)/bash-profile.sh" ~/.bash_profile
+ln --symbolic --force "$(pwd)/bash_profile.sh" ~/.bash_profile
 ```
 
 ```bash
