@@ -985,7 +985,7 @@ sudo systemctl disable --now nftables.service
 
 ## VPN
 
-[Proton VPN](https://protonvpn.com/) es el proveedor de VPN que uso. La configuración es manual con **WireGuard**, porque la app oficial de Proton exige NetworkManager y este equipo usa `iwd + systemd-networkd`. OpenVPN queda fuera: Proton lo está retirando y recomienda WireGuard para configuración manual.
+[Proton VPN](https://protonvpn.com/) es el proveedor de VPN que uso. La configuración es manual con **WireGuard**, porque la app oficial de Proton exige NetworkManager y este equipo usa `iwd + systemd-networkd`.
 
 ### wireguard
 
@@ -1013,12 +1013,6 @@ En [account.protonvpn.com](https://account.protonvpn.com/downloads) → **Downlo
 | **VPN Accelerator** | Activado |
 | **Servidor** | El recomendado o uno concreto de la lista |
 
-- **Nombre**: será el nombre del fichero y de la interfaz. Debe ser corto (máximo 15 caracteres) y sin guiones.
-- **Plataforma**: **GNU/Linux** es la que corresponde a `wg-quick`.
-- **NAT-PMP**: solo abre puertos para hostear servicios o sembrar torrents, y no está disponible en el plan gratuito.
-- **VPN Accelerator**: mejora la velocidad.
-- **Servidor**: con plan gratuito solo aparecen servidores gratuitos.
-
 Pulsa **Crear**, espera unos segundos y pulsa **Descargar**.
 
 Guárdalo en `/etc/wireguard/` con permisos restringidos. El nombre del fichero será el nombre de la interfaz, así que conviene que sea corto (máximo 15 caracteres) y sin guiones: `proton.conf` vale:
@@ -1026,22 +1020,6 @@ Guárdalo en `/etc/wireguard/` con permisos restringidos. El nombre del fichero 
 ```bash
 # Copiar la configuración descargada con permisos de root
 sudo install --mode 600 --owner root --group root ~/Downloads/proton.conf /etc/wireguard/proton.conf
-```
-
-El fichero tiene esta forma:
-
-```ini
-# /etc/wireguard/proton.conf
-[Interface]
-PrivateKey = <CLAVE_PRIVADA>
-Address = 10.2.0.2/32
-DNS = 10.2.0.1
-
-[Peer]
-PublicKey = <CLAVE_PÚBLICA_DEL_SERVIDOR>
-AllowedIPs = 0.0.0.0/0, ::/0
-Endpoint = <IP_O_DOMINIO>:51820
-PersistentKeepalive = 25
 ```
 
 #### Conectar
@@ -1058,19 +1036,7 @@ resolvectl status
 
 # Comprobar la IP pública (debe ser la de Proton)
 curl --silent https://ifconfig.me; echo
-```
 
-```bash
 # Cerrar el túnel
 sudo wg-quick down proton
-
-# Levantarlo al arrancar
-sudo systemctl enable --now wg-quick@proton.service
 ```
-
-| Comando | Propósito |
-|---------|-----------|
-| `wg-quick up proton` | Crea la interfaz y levanta el túnel |
-| `wg-quick down proton` | Cierra el túnel y elimina la interfaz |
-| `wg show` | Muestra el estado del túnel y el tráfico |
-| `wg-quick@proton.service` | Levanta el túnel al arrancar |
