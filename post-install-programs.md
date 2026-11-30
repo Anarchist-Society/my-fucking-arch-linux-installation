@@ -5,7 +5,7 @@ Estos son los programas que uso en el sistema, ordenados por categoría.
 ## Tabla de contenidos
 - [Escritorio](#escritorio)
   - [hyprland](#hyprland)
-  - [sddm](#sddm)
+  - [Arranque manual (sin display manager)](#arranque-manual-sin-display-manager)
   - [gnome-keyring](#gnome-keyring)
 - [Terminal](#terminal)
   - [kitty](#kitty)
@@ -58,7 +58,7 @@ Estos son los programas que uso en el sistema, ordenados por categoría.
 
 ### hyprland
 
-[Hyprland](https://wiki.archlinux.org/title/Hyprland) es un compositor Wayland dinámico. Se puede arrancar desde TTY o desde un gestor de pantalla como [SDDM](#sddm).
+[Hyprland](https://wiki.archlinux.org/title/Hyprland) es un compositor Wayland dinámico. En este setup se arranca manualmente desde un TTY, sin display manager (ver [Arranque manual](#arranque-manual-sin-display-manager)).
 
 ```bash
 # Instalar Hyprland
@@ -71,34 +71,29 @@ sudo pacman --sync hyprland
 
 > Mi configuración de Hyprland está en [`hyprland.lua`](hyprland.lua) (ver [README](README.md#my-fucking-dotfiles)).
 
-### sddm
+### Arranque manual (sin display manager)
 
-[SDDM](https://wiki.archlinux.org/title/SDDM) (Simple Desktop Display Manager) es el gestor de pantalla que permite iniciar sesión gráficamente y elegir la sesión (Hyprland) sin entrar por TTY.
-
-```bash
-# Instalar SDDM
-sudo pacman --sync sddm
-
-# Habilitar el servicio para que arranque en el boot
-sudo systemctl enable --now sddm.service
-```
-
-| Paquete | Propósito |
-|---------|-----------|
-| `sddm` | Gestor de pantalla (login gráfico) |
-
-#### Teclado en español (X11)
-
-El greeter de SDDM corre por defecto sobre X11 y toma su distribución de teclado de `/etc/X11/xorg.conf.d/00-keyboard.conf`. `localectl` genera ese fichero de forma declarativa, aplicándose al login de SDDM antes de que aparezca el diálogo.
+Este sistema no usa display manager. El login se hace en el TTY (getty) y Hyprland se arranca automáticamente desde `~/.bash_profile` al entrar en `tty1`.
 
 ```bash
-# Fijar distribución española para X11 (greeter de SDDM)
-localectl set-x11-keymap es
+#
+# ~/.bash_profile
+#
+
+[[ -f ~/.bashrc ]] && . ~/.bashrc
+
+if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+    exec start-hyprland
+fi
 ```
 
 | Fichero | Propósito |
 |---------|-----------|
-| `/etc/X11/xorg.conf.d/00-keyboard.conf` | Distribución de teclado para X11 (lo usa el greeter de SDDM) |
+| `~/.bash_profile` | Lanza Hyprland automáticamente al iniciar sesión en `tty1` |
+
+`start-hyprland` es el wrapper incluido en el paquete `hyprland`; lanza el compositor mediante un proceso vigilante. La condición evita relanzar Hyprland si ya hay una sesión Wayland activa o si entras por otro TTY.
+
+> La configuración de `~/.bash_profile` está en [`bash-profile.sh`](bash-profile.sh) (ver [README](README.md#my-fucking-dotfiles)).
 
 ### gnome-keyring
 
@@ -112,6 +107,23 @@ sudo pacman --sync gnome-keyring
 | Paquete | Propósito |
 |---------|-----------|
 | `gnome-keyring` | Proveedor de Secret Service para almacenar secretos de las aplicaciones |
+
+#### Desbloqueo automático en login TTY
+
+Sin display manager, hay que configurar PAM en `/etc/pam.d/login` para desbloquear el llavero "login" al iniciar sesión en el TTY. La contraseña del usuario debe coincidir con la contraseña del llavero "login".
+
+Añade estas líneas en `/etc/pam.d/login`:
+
+```text
+auth       optional     pam_gnome_keyring.so
+session    optional     pam_gnome_keyring.so auto_start
+```
+
+Si cambias la contraseña del usuario, añade también en `/etc/pam.d/passwd`:
+
+```text
+password   optional     pam_gnome_keyring.so
+```
 
 ## Terminal
 
@@ -818,17 +830,6 @@ rm -rf ~/Downloads/Heronite
 | `heronite` | Launcher que unifica tiendas y emuladores en una sola biblioteca |
 
 > Alternativa portátil, sin instalar en el sistema: descargar `Heronite-x86_64.AppImage` desde los [releases](https://github.com/RafaelGoulartB/Heronite/releases/latest), darle permiso de ejecución y abrirlo desde `~/Applications`.
-
-#### Primer arranque
-
-```bash
-# Abrir Heronite
-heronite-rs
-```
-
-> Necesita un driver Vulkan activo; con Mesa en la Radeon 780M ya funciona. Detecta los emuladores instalados.
-
-> Opcionales: `gamescope`, `bubblewrap`, `python3`, `webkit2gtk-4.1`, `umu-launcher`, `Ludusavi` y `gpu-screen-recorder`. Heronite comprueba actualizaciones desde GitHub al arrancar y verifica la firma del paquete.
 
 ## Red
 
