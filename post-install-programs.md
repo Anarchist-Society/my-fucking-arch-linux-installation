@@ -73,7 +73,7 @@ sudo pacman --sync hyprland
 
 ### Arranque manual (sin display manager)
 
-Este sistema no usa display manager. El login se hace en el TTY (getty) y Hyprland se arranca automáticamente desde `~/.bash_profile` al entrar en `tty1`.
+Sin display manager, el login se hace en TTY y Hyprland se arranca desde `~/.bash_profile` al entrar en `tty1` (ver [Hyprland#Starting](https://wiki.archlinux.org/title/Hyprland#Starting)).
 
 ```bash
 #
@@ -89,11 +89,7 @@ if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
 fi
 ```
 
-| Fichero | Propósito |
-|---------|-----------|
-| `~/.bash_profile` | Lanza Hyprland automáticamente al iniciar sesión en `tty1` |
-
-> La configuración de `~/.bash_profile` está en [`bash-profile.sh`](bash-profile.sh) (ver [README](README.md#my-fucking-dotfiles)).
+> Configuración en [`bash_profile.sh`](bash_profile.sh) (ver [README](README.md#my-fucking-dotfiles)).
 
 ### gnome-keyring
 
