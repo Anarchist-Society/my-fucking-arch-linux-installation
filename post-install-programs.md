@@ -93,8 +93,6 @@ fi
 |---------|-----------|
 | `~/.bash_profile` | Lanza Hyprland automáticamente al iniciar sesión en `tty1` |
 
-`start-hyprland` es el wrapper incluido en el paquete `hyprland`; lanza el compositor mediante un proceso vigilante. La condición evita relanzar Hyprland si ya hay una sesión Wayland activa o si entras por otro TTY.
-
 > La configuración de `~/.bash_profile` está en [`bash-profile.sh`](bash-profile.sh) (ver [README](README.md#my-fucking-dotfiles)).
 
 ### gnome-keyring
