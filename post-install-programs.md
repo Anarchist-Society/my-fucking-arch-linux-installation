@@ -44,7 +44,6 @@ Estos son los programas que uso en el sistema, ordenados por categoría.
   - [steam](#steam)
   - [sober](#sober)
   - [ppsspp](#ppsspp)
-  - [heronite](#heronite)
 - [Red](#red)
   - [openssh](#openssh)
   - [nmap](#nmap)
@@ -814,41 +813,6 @@ sudo pacman --sync ppsspp
 |---------|-----------|
 | `ppsspp` | Emulador de PSP con soporte para OpenGL y Vulkan |
 
-### heronite
-
-[Heronite](https://heronite.app/) es un launcher de juegos para Linux y Windows que reúne en una biblioteca Steam, Epic, GOG, Amazon y tus emuladores. No es un emulador: detecta RPCS3, PCSX2 y PPSSPP ya instalados y lanza los juegos desde ahí. No está en los repositorios oficiales ni en AUR; se instala desde los releases de GitHub.
-
-#### Instalar
-
-Trabajamos en una carpeta propia para que la comprobación de la suma encuentre el paquete sin depender del directorio actual.
-
-```bash
-mkdir --parents ~/Downloads/Heronite
-cd ~/Downloads/Heronite
-
-# Descargar el paquete de Arch y la lista de sumas (v1.7.0; revisar si hay versión nueva)
-curl --location --output heronite-1.7.0-1-x86_64.pkg.tar.zst \
-  https://github.com/RafaelGoulartB/Heronite/releases/download/v1.7.0/heronite-1.7.0-1-x86_64.pkg.tar.zst
-
-curl --location --output SHA256SUMS \
-  https://github.com/RafaelGoulartB/Heronite/releases/download/v1.7.0/SHA256SUMS
-
-# Comprobar la suma: --ignore-missing omite el resto de archivos del release que no hemos descargado
-sha256sum --check --ignore-missing SHA256SUMS
-
-# Instalar
-sudo pacman --upgrade heronite-1.7.0-1-x86_64.pkg.tar.zst
-
-# Una vez instalado puedes borrar `~/Downloads/Heronite`: solo contiene el paquete descargado y el `SHA256SUMS`.
-rm -rf ~/Downloads/Heronite
-```
-
-| Paquete | Propósito |
-|---------|-----------|
-| `heronite` | Launcher que unifica tiendas y emuladores en una sola biblioteca |
-
-> Alternativa portátil, sin instalar en el sistema: descargar `Heronite-x86_64.AppImage` desde los [releases](https://github.com/RafaelGoulartB/Heronite/releases/latest), darle permiso de ejecución y abrirlo desde `~/Applications`.
-
 ## Red
 
 ### openssh
@@ -978,9 +942,6 @@ sudo systemctl enable --now nftables.service
 
 # Revisar las reglas activas
 sudo nft list ruleset
-
-# Para revertir los cambios (parar y deshabilitar al inicio)
-sudo systemctl disable --now nftables.service
 ```
 
 ## VPN
